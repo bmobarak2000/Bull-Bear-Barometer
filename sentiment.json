@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-08T16:58:21+00:00",
+  "updated": "2026-12-08T17:52:14+00:00",
   "composite": {
-    "score": 20.6,
+    "score": 21.0,
     "label": "Extreme Fear"
   },
   "indicators": [
     {
       "name": "VIX vs 50-day average",
-      "score": 23.0,
-      "label": "Extreme Fear",
+      "score": 25.8,
+      "label": "Fear",
       "detail": {
-        "vix": 22.86,
-        "ma50": 20.21
+        "vix": 22.29,
+        "ma50": 20.2
       }
     },
     {
       "name": "S&P 500 vs 125-day average",
-      "score": 4.0,
+      "score": 4.4,
       "label": "Extreme Fear",
       "detail": {
-        "spx": 7229.83,
-        "ma125": 7567.98,
-        "pct_above": -4.47
+        "spx": 7244.7,
+        "ma125": 7568.09,
+        "pct_above": -4.27
       }
     },
     {
@@ -34,10 +34,10 @@
     },
     {
       "name": "Junk bond spread",
-      "score": 2.8,
+      "score": 2.0,
       "label": "Extreme Fear",
       "detail": {
-        "hy_minus_ig": 2.61
+        "hy_minus_ig": 2.67
       }
     },
     {
