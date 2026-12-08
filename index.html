@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bull &amp; Bear Barometer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f5f7fa;--ink:#14202e;--muted:#5d6b7a;--line:#d9e0e8;--card:#fff;
+  --fear:#2f6fb5;--mid:#c9cfd6;--greed:#e08a1e}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#93a1b0;--line:#26323f;--card:#16212c;--mid:#3a4653}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 56px}
+h1{font-size:1.1rem;font-weight:600;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 32px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 24px 24px}
+.score{font-size:4.2rem;font-weight:700;line-height:1;letter-spacing:-.03em}
+.verdict{font-size:1.2rem;margin-left:12px;color:var(--muted)}
+.scale{position:relative;height:10px;border-radius:5px;margin:26px 0 8px;
+  background:linear-gradient(90deg,var(--fear),var(--mid) 50%,var(--greed))}
+.pin{position:absolute;top:-6px;width:4px;height:22px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}
+ul{list-style:none;margin:28px 0 0;padding:0}
+li{padding:18px 0;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.name{font-weight:600}
+.val{font-variant-numeric:tabular-nums}
+.scale.sm{height:6px;margin:12px 0 8px}
+.scale.sm .pin{top:-4px;height:14px;width:3px}
+.detail{color:var(--muted);font-size:.85rem}
+#err{color:#b3261e;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Bull &amp; Bear Barometer</h1>
+  <p class="sub" id="updated">Loading…</p>
+  <section class="hero" aria-live="polite">
+    <div><span class="score" id="score">–</span><span class="verdict" id="verdict"></span></div>
+    <div class="scale"><div class="pin" id="pin" style="left:50%"></div></div>
+    <div class="ends"><span>Extreme fear</span><span>Extreme greed</span></div>
+  </section>
+  <ul id="list"></ul>
+  <p id="err" hidden></p>
+  <p class="detail" id="warn"></p>
+</main>
+<script>
+const LABELS = {
+  asOf: "Updated",
+  vix: "VIX", ma50: "50-day average", spx: "S&P 500", ma125: "125-day average", pct_above: "% vs average",
+  pc_5d: "5-day put/call", hy_minus_ig: "High-yield minus investment-grade (pts)", bull_bear: "Bull minus bear (pts)"
+};
+function detailText(d){
+  return Object.entries(d).map(([k,v]) => (LABELS[k]||k) + " " + v).join(" · ");
+}
+async function load(){
+  try{
+    const r = await fetch("sentiment.json?t=" + Date.now());
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    document.getElementById("score").textContent = Math.round(d.composite.score);
+    document.getElementById("verdict").textContent = d.composite.label;
+    document.getElementById("pin").style.left = d.composite.score + "%";
+    document.getElementById("updated").textContent = "Updated " + new Date(d.updated).toLocaleString();
+    document.getElementById("warn").textContent = (d.errors && d.errors.length) ? "Some sources failed: " + d.errors.join("; ") : "";
+    const ul = document.getElementById("list");
+    ul.innerHTML = "";
+    for(const i of d.indicators){
+      const li = document.createElement("li");
+      li.innerHTML = '<div class="row"><span class="name"></span><span class="val"></span></div>' +
+        '<div class="scale sm"><div class="pin"></div></div><div class="detail"></div>';
+      li.querySelector(".name").textContent = i.name;
+      li.querySelector(".val").textContent = Math.round(i.score) + " · " + i.label;
+      li.querySelector(".pin").style.left = i.score + "%";
+      li.querySelector(".detail").textContent = detailText(i.detail);
+      ul.appendChild(li);
+    }
+  }catch(e){
+    document.getElementById("updated").textContent = "";
+    const el = document.getElementById("err");
+    el.hidden = false;
+    el.textContent = "Couldn't load sentiment.json. Run sentiment.py and serve this page from the same folder (e.g. python -m http.server).";
+  }
+}
+load();
+setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>
