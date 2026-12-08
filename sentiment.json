@@ -1,0 +1,53 @@
+{
+  "updated": "2026-12-08T15:43:31+00:00",
+  "composite": {
+    "score": 20.9,
+    "label": "Extreme Fear"
+  },
+  "indicators": [
+    {
+      "name": "VIX vs 50-day average",
+      "score": 25.4,
+      "label": "Fear",
+      "detail": {
+        "vix": 22.41,
+        "ma50": 20.2
+      }
+    },
+    {
+      "name": "S&P 500 vs 125-day average",
+      "score": 3.2,
+      "label": "Extreme Fear",
+      "detail": {
+        "spx": 7211.01,
+        "ma125": 7567.83,
+        "pct_above": -4.71
+      }
+    },
+    {
+      "name": "Put/Call ratio, 5-day average",
+      "score": 13.1,
+      "label": "Extreme Fear",
+      "detail": {
+        "pc_5d": 0.73
+      }
+    },
+    {
+      "name": "Junk bond spread",
+      "score": 2.8,
+      "label": "Extreme Fear",
+      "detail": {
+        "hy_minus_ig": 2.61
+      }
+    },
+    {
+      "name": "AAII bull-bear spread",
+      "score": 60.0,
+      "label": "Greed",
+      "detail": {
+        "bull_bear": 8.0
+      }
+    }
+  ],
+  "errors": []
+}
