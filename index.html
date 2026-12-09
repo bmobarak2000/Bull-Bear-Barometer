@@ -1,89 +1,162 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080f1c">
 <title>Bull &amp; Bear Barometer</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--bg:#f5f7fa;--ink:#14202e;--muted:#5d6b7a;--line:#d9e0e8;--card:#fff;
-  --fear:#2f6fb5;--mid:#c9cfd6;--greed:#e08a1e}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#93a1b0;--line:#26323f;--card:#16212c;--mid:#3a4653}}
+:root{
+  color-scheme:dark;--bg:#080f1c;--panel:#111d2e;--panel2:#15243a;
+  --line:#263750;--text:#eaf0f8;--muted:#91a2b9;--green:#25c58a;
+  --yellow:#e5c45b;--orange:#f39a4a;--red:#ef626b;--blue:#66a9ff;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 20px 56px}
-h1{font-size:1.1rem;font-weight:600;margin:0 0 4px}
-.sub{color:var(--muted);font-size:.9rem;margin:0 0 32px}
-.hero{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 24px 24px}
-.score{font-size:4.2rem;font-weight:700;line-height:1;letter-spacing:-.03em}
-.verdict{font-size:1.2rem;margin-left:12px;color:var(--muted)}
-.scale{position:relative;height:10px;border-radius:5px;margin:26px 0 8px;
-  background:linear-gradient(90deg,var(--fear),var(--mid) 50%,var(--greed))}
-.pin{position:absolute;top:-6px;width:4px;height:22px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
-.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}
-ul{list-style:none;margin:28px 0 0;padding:0}
-li{padding:18px 0;border-top:1px solid var(--line)}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.name{font-weight:600}
-.val{font-variant-numeric:tabular-nums}
-.scale.sm{height:6px;margin:12px 0 8px}
-.scale.sm .pin{top:-4px;height:14px;width:3px}
-.detail{color:var(--muted);font-size:.85rem}
-#err{color:#b3261e;margin-top:24px}
+body{margin:0;min-height:100vh;color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:radial-gradient(ellipse at 50% -20%,#1a3453 0,transparent 48%),linear-gradient(145deg,#080f1c,#0b1423 65%,#0a1220)}
+.wrap{width:min(1180px,calc(100% - 40px));margin:auto;padding:30px 0 44px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:42px;height:42px;border:1px solid #345273;border-radius:13px;display:grid;place-items:center;color:#8fc3ff;background:linear-gradient(145deg,#1c3858,#102137);font-size:23px;font-weight:800}
+h1{font-size:20px;letter-spacing:-.4px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.feed{display:flex;align-items:center;gap:9px;color:#a9b8cb;font-size:12px;border:1px solid var(--line);background:#101c2c;padding:9px 13px;border-radius:30px}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px #25c58a88}
+h2{font-size:14px;margin:0 0 15px;letter-spacing:.2px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.85fr);gap:18px}
+.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#142238dd,#101b2bdd);box-shadow:0 14px 40px #0002}
+.hero{padding:25px 28px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;right:-100px;top:-150px;border-radius:50%;background:#3e8bdf12;pointer-events:none}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:700}
+.hero-main{display:flex;align-items:center;gap:30px;margin:13px 0 18px}
+.score{font-size:76px;line-height:1;font-weight:750;letter-spacing:-5px}
+.score-meta{padding-top:6px}.verdict{font-size:23px;font-weight:700;letter-spacing:-.5px}.explain{font-size:12px;color:var(--muted);margin-top:4px}
+.gauge{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:20px 0 8px}
+.gauge span{height:9px;border-radius:20px;background:#2b3b50}
+.gauge span:nth-child(1){background:#e75d67}.gauge span:nth-child(2){background:#ed984d}.gauge span:nth-child(3){background:#d7bd5d}.gauge span:nth-child(4){background:#79bd80}.gauge span:nth-child(5){background:#24bd88}
+.gauge-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:23px;padding-top:18px;border-top:1px solid var(--line)}
+.stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}.stat-value{font-size:17px;font-weight:650;margin-top:3px}
+.summary{padding:23px}.summary-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #263750aa;font-size:13px}.summary-row:last-child{border:0}.summary-row span:first-child{color:var(--muted)}.summary-row strong{font-weight:650;text-align:right}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 2px 14px}.section-head p{margin:0;color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{padding:19px 20px;min-width:0}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card h3{font-size:14px;margin:0;font-weight:650}
+.badge{font-size:10px;font-weight:750;letter-spacing:.45px;text-transform:uppercase;padding:5px 9px;border-radius:20px;white-space:nowrap;background:#29394e;color:#c5d1df}
+.badge.extreme-fear,.badge.fear{background:#492b36;color:#ff9da3}.badge.greed{background:#173f39;color:#79e0b7}.badge.extreme-greed{background:#174b3d;color:#79edbd}.badge.neutral{background:#49432c;color:#f0d77c}
+.card-bottom{display:flex;align-items:baseline;gap:8px;margin:15px 0 10px}.card-score{font-size:30px;font-weight:750;letter-spacing:-1px}.out-of{font-size:11px;color:var(--muted)}
+.track{height:5px;background:#29394e;border-radius:10px;overflow:hidden}.fill{height:100%;width:0;background:var(--blue);border-radius:10px}
+.detail{font-size:11px;color:var(--muted);margin-top:12px;min-height:17px}
+.message{margin-top:16px;padding:12px 15px;border:1px solid #745b35;background:#332b1d;color:#e9ce8c;border-radius:12px;font-size:12px;display:none}
+.error{border-color:#713b43;background:#321f29;color:#ffb1b5}
+footer{display:flex;justify-content:space-between;gap:15px;margin-top:25px;color:#72849b;font-size:11px}a{color:#91bfff;text-decoration:none}a:hover{text-decoration:underline}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.wrap{width:min(100% - 28px,600px);padding-top:20px}.hero{padding:22px}.summary{padding:20px}}
+@media(max-width:480px){header{align-items:flex-start;flex-direction:column}.feed{align-self:flex-start}.hero-main{gap:18px}.score{font-size:64px}.verdict{font-size:20px}.stats{gap:7px}.stat-value{font-size:15px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}footer{flex-direction:column}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Bull &amp; Bear Barometer</h1>
-  <p class="sub" id="updated">Loading…</p>
-  <section class="hero" aria-live="polite">
-    <div><span class="score" id="score">–</span><span class="verdict" id="verdict"></span></div>
-    <div class="scale"><div class="pin" id="pin" style="left:50%"></div></div>
-    <div class="ends"><span>Extreme fear</span><span>Extreme greed</span></div>
-  </section>
-  <ul id="list"></ul>
-  <p id="err" hidden></p>
-  <p class="detail" id="warn"></p>
-</main>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">↗</div><div><h1>Bull &amp; Bear Barometer</h1><div class="sub">US equity market sentiment dashboard</div></div></div>
+ <div class="feed"><span class="dot" id="feedDot"></span><span id="feedStatus">Connecting to data feed…</span><span>·</span><span id="updated">—</span></div>
+</header>
+<section class="hero-grid">
+ <div class="panel hero">
+  <div class="eyebrow">Composite market sentiment</div>
+  <div class="hero-main"><div class="score" id="score">—</div><div class="score-meta"><div class="verdict" id="verdict">Loading…</div><div class="explain">Fear &amp; Greed scale · 0 to 100</div></div></div>
+  <div class="gauge" aria-label="Sentiment scale"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="gauge-labels"><span>Extreme Fear</span><span>Fear</span><span>Neutral</span><span>Greed</span><span>Extreme Greed</span></div>
+  <div class="stats">
+   <div><div class="stat-label">Indicators</div><div class="stat-value" id="indicatorCount">—</div></div>
+   <div><div class="stat-label">Data warnings</div><div class="stat-value" id="warningCount">—</div></div>
+   <div><div class="stat-label">Refresh interval</div><div class="stat-value">5 minutes</div></div>
+  </div>
+ </div>
+ <aside class="panel summary">
+  <h2>Market overview</h2>
+  <div class="summary-row"><span>Overall reading</span><strong id="summaryLabel">—</strong></div>
+  <div class="summary-row"><span>Composite score</span><strong id="summaryScore">—</strong></div>
+  <div class="summary-row"><span>Active indicators</span><strong id="summaryIndicators">—</strong></div>
+  <div class="summary-row"><span>Data status</span><strong id="summaryStatus">Waiting</strong></div>
+  <div class="summary-row"><span>Last updated</span><strong id="summaryUpdated">—</strong></div>
+ </aside>
+</section>
+<div class="section-head"><div><h2>Sentiment indicators</h2><p>Individual readings contributing to the composite barometer</p></div></div>
+<section class="cards" id="indicators"><div class="panel card">Loading indicator data…</div></section>
+<div class="message" id="warnings"></div>
+<div class="message error" id="errors"></div>
+<footer><span>Market sentiment is an analytical indicator, not a standalone trading signal.</span><span><a href="https://github.com/bmobarak2000/Bull-Bear-Barometer" target="_blank" rel="noopener">View project on GitHub ↗</a></span></footer>
+</div>
 <script>
-const LABELS = {
-  asOf: "Updated",
-  vix: "VIX", ma50: "50-day average", spx: "S&P 500", ma125: "125-day average", pct_above: "% vs average",
-  pc_5d: "5-day put/call", hy_minus_ig: "High-yield minus investment-grade (pts)", bull_bear: "Bull minus bear (pts)"
-};
-function detailText(d){
-  return Object.entries(d).map(([k,v]) => (LABELS[k]||k) + " " + v).join(" · ");
+const $ = id => document.getElementById(id);
+function fmt(value, digits=2) {
+ if (value === null || value === undefined || value === "") return "—";
+ const n = Number(value); return Number.isFinite(n) ? n.toFixed(digits) : String(value);
+}
+function detailText(d={}) {
+ const parts=[];
+ if(d.asOf) parts.push(`As of ${d.asOf}`);
+ if(d.vix!==undefined) parts.push(`VIX ${fmt(d.vix)} (50-day avg ${fmt(d.ma50)})`);
+ if(d.spx!==undefined) parts.push(`S&P 500 ${fmt(d.spx,2)} · 125-day avg ${fmt(d.ma125,2)} · ${fmt(d.pct_above,1)}%`);
+ if(d.pc_5d!==undefined) parts.push(`5-day put/call ${fmt(d.pc_5d,3)}`);
+ if(d.hy_minus_ig!==undefined) parts.push(`HY − IG spread ${fmt(d.hy_minus_ig,2)}%`);
+ if(d.bull_bear!==undefined) parts.push(`AAII bull–bear spread ${fmt(d.bull_bear,1)}`);
+ return parts.join(" · ") || "Latest indicator reading";
+}
+function badgeClass(label="") { return String(label).toLowerCase().replace(/\s+/g,"-"); }
+function render(data) {
+ const c=data.composite||{}, indicators=Array.isArray(data.indicators)?data.indicators:[];
+ const score=Number(c.score), label=c.label||"Unavailable";
+ $("score").textContent=Number.isFinite(score)?fmt(score,1):"—";
+ $("verdict").textContent=label;
+ $("summaryLabel").textContent=label;
+ $("summaryScore").textContent=Number.isFinite(score)?`${fmt(score,1)} / 100`:"—";
+ $("indicatorCount").textContent=indicators.length;
+ $("summaryIndicators").textContent=indicators.length;
+ const errors=Array.isArray(data.errors)?data.errors:[];
+ $("warningCount").textContent=errors.length;
+ $("summaryStatus").textContent=errors.length?"Partial":"Healthy";
+ $("feedStatus").textContent=errors.length?"Feed online · warnings":"Live data feed connected";
+ $("feedDot").style.background=errors.length?"#e5a84f":"#25c58a";
+ const updated=data.updated?new Date(data.updated):null;
+ const dateText=updated&&!isNaN(updated)?updated.toLocaleString():"—";
+ $("updated").textContent=dateText;
+ $("summaryUpdated").textContent=dateText;
+ $("indicators").replaceChildren();
+ indicators.forEach(item=>{
+  const value=Number(item.score), pct=Number.isFinite(value)?Math.max(0,Math.min(100,value)):0;
+  const card=document.createElement("article"); card.className="panel card";
+  const top=document.createElement("div");top.className="card-top";
+  const title=document.createElement("h3");title.textContent=item.name||"Indicator";
+  const badge=document.createElement("span");badge.className="badge "+badgeClass(item.label);badge.textContent=item.label||"Unavailable";
+  top.append(title,badge);
+  const bottom=document.createElement("div");bottom.className="card-bottom";
+  const num=document.createElement("span");num.className="card-score";num.textContent=Number.isFinite(value)?fmt(value,1):"—";
+  const out=document.createElement("span");out.className="out-of";out.textContent="/ 100";
+  bottom.append(num,out);
+  const track=document.createElement("div");track.className="track";
+  const fill=document.createElement("div");fill.className="fill";fill.style.width=pct+"%";track.append(fill);
+  const detail=document.createElement("div");detail.className="detail";detail.textContent=detailText(item.detail||{});
+  card.append(top,bottom,track,detail);$("indicators").append(card);
+ });
+ $("warnings").style.display=errors.length?"block":"none";
+ $("warnings").textContent=errors.length?`Some data sources reported warnings (${errors.length}). Available readings are still displayed.`:"";
+ $("errors").style.display="none";$("errors").textContent="";
 }
 async function load(){
-  try{
-    const r = await fetch("sentiment.json?t=" + Date.now());
-    if(!r.ok) throw new Error("HTTP " + r.status);
-    const d = await r.json();
-    document.getElementById("score").textContent = Math.round(d.composite.score);
-    document.getElementById("verdict").textContent = d.composite.label;
-    document.getElementById("pin").style.left = d.composite.score + "%";
-    document.getElementById("updated").textContent = "Updated " + new Date(d.updated).toLocaleString();
-    document.getElementById("warn").textContent = (d.errors && d.errors.length) ? "Some sources failed: " + d.errors.join("; ") : "";
-    const ul = document.getElementById("list");
-    ul.innerHTML = "";
-    for(const i of d.indicators){
-      const li = document.createElement("li");
-      li.innerHTML = '<div class="row"><span class="name"></span><span class="val"></span></div>' +
-        '<div class="scale sm"><div class="pin"></div></div><div class="detail"></div>';
-      li.querySelector(".name").textContent = i.name;
-      li.querySelector(".val").textContent = Math.round(i.score) + " · " + i.label;
-      li.querySelector(".pin").style.left = i.score + "%";
-      li.querySelector(".detail").textContent = detailText(i.detail);
-      ul.appendChild(li);
-    }
-  }catch(e){
-    document.getElementById("updated").textContent = "";
-    const el = document.getElementById("err");
-    el.hidden = false;
-    el.textContent = "Couldn't load sentiment.json. Run sentiment.py and serve this page from the same folder (e.g. python -m http.server).";
-  }
+ try{
+  const response=await fetch("sentiment.json?t="+Date.now(),{cache:"no-store"});
+  if(!response.ok) throw new Error(`HTTP ${response.status}`);
+  const data=await response.json();render(data);
+ }catch(error){
+  $("feedStatus").textContent="Unable to load data";
+  $("feedDot").style.background="#ef626b";
+  $("summaryStatus").textContent="Unavailable";
+  $("errors").style.display="block";
+  $("errors").textContent="Could not load sentiment.json. Check the GitHub Actions data update and try again. ("+error.message+")";
+ }
 }
-load();
-setInterval(load, 5 * 60 * 1000);
+load();setInterval(load,300000);
 </script>
 </body>
 </html>
