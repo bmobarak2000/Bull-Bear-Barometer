@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-09T19:34:00+00:00",
+  "updated": "2026-12-09T20:58:50+00:00",
   "composite": {
-    "score": 20.3,
+    "score": 22.6,
     "label": "Extreme Fear"
   },
   "indicators": [
     {
       "name": "VIX vs 50-day average",
-      "score": 23.0,
-      "label": "Extreme Fear",
+      "score": 32.5,
+      "label": "Fear",
       "detail": {
-        "vix": 22.96,
-        "ma50": 20.32
+        "vix": 21.65,
+        "ma50": 20.29
       }
     },
     {
       "name": "S&P 500 vs 125-day average",
-      "score": 2.8,
+      "score": 4.4,
       "label": "Extreme Fear",
       "detail": {
-        "spx": 7200.12,
-        "ma125": 7566.64,
-        "pct_above": -4.84
+        "spx": 7255.95,
+        "ma125": 7567.09,
+        "pct_above": -4.11
       }
     },
     {
