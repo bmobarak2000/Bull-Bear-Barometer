@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T14:40:52+00:00",
+  "updated": "2026-12-16T15:31:07+00:00",
   "composite": {
     "score": 18.7,
     "label": "Extreme Fear"
@@ -10,7 +10,7 @@
       "score": 19.4,
       "label": "Extreme Fear",
       "detail": {
-        "vix": 24.59,
+        "vix": 24.67,
         "ma50": 21.21
       }
     },
@@ -19,9 +19,9 @@
       "score": 1.2,
       "label": "Extreme Fear",
       "detail": {
-        "spx": 6926.91,
-        "ma125": 7547.1,
-        "pct_above": -8.22
+        "spx": 6918.52,
+        "ma125": 7547.04,
+        "pct_above": -8.33
       }
     },
     {
@@ -37,7 +37,7 @@
       "score": 0.0,
       "label": "Extreme Fear",
       "detail": {
-        "hy_minus_ig": 2.84
+        "hy_minus_ig": 2.88
       }
     },
     {
