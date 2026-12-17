@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T21:05:38+00:00",
+  "updated": "2026-12-17T22:00:18+00:00",
   "composite": {
     "score": 27.8,
     "label": "Fear"
@@ -10,7 +10,7 @@
       "score": 60.3,
       "label": "Greed",
       "detail": {
-        "vix": 20.39,
+        "vix": 20.38,
         "ma50": 21.29
       }
     },
