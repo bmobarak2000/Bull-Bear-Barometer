@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-16T22:04:14+00:00",
+  "updated": "2026-12-17T13:48:46+00:00",
   "composite": {
-    "score": 19.8,
+    "score": 23.0,
     "label": "Extreme Fear"
   },
   "indicators": [
     {
       "name": "VIX vs 50-day average",
-      "score": 24.6,
-      "label": "Extreme Fear",
+      "score": 40.9,
+      "label": "Fear",
       "detail": {
-        "vix": 23.77,
-        "ma50": 21.19
+        "vix": 22.14,
+        "ma50": 21.33
       }
     },
     {
