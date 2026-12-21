@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-21T18:09:18+00:00",
+  "updated": "2026-12-21T19:19:21+00:00",
   "composite": {
-    "score": 44.7,
+    "score": 45.0,
     "label": "Fear"
   },
   "indicators": [
     {
       "name": "VIX vs 50-day average",
-      "score": 92.1,
+      "score": 93.3,
       "label": "Extreme Greed",
       "detail": {
-        "vix": 17.36,
-        "ma50": 21.39
+        "vix": 17.14,
+        "ma50": 21.38
       }
     },
     {
@@ -19,9 +19,9 @@
       "score": 13.5,
       "label": "Extreme Fear",
       "detail": {
-        "spx": 7335.2,
-        "ma125": 7544.57,
-        "pct_above": -2.78
+        "spx": 7335.54,
+        "ma125": 7544.58,
+        "pct_above": -2.77
       }
     },
     {
@@ -42,6 +42,6 @@
     }
   ],
   "errors": [
-    "Junk bond spread: 403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2"
+    "Junk bond spread: 403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM"
   ]
 }
