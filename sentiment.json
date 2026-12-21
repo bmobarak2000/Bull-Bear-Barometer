@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-21T14:41:51+00:00",
+  "updated": "2026-12-21T15:39:26+00:00",
   "composite": {
-    "score": 44.7,
+    "score": 36.8,
     "label": "Fear"
   },
   "indicators": [
@@ -10,18 +10,18 @@
       "score": 92.1,
       "label": "Extreme Greed",
       "detail": {
-        "vix": 17.33,
+        "vix": 17.34,
         "ma50": 21.39
       }
     },
     {
       "name": "S&P 500 vs 125-day average",
-      "score": 13.5,
+      "score": 14.3,
       "label": "Extreme Fear",
       "detail": {
-        "spx": 7339.05,
-        "ma125": 7544.6,
-        "pct_above": -2.72
+        "spx": 7346.02,
+        "ma125": 7544.66,
+        "pct_above": -2.63
       }
     },
     {
@@ -33,6 +33,14 @@
       }
     },
     {
+      "name": "Junk bond spread",
+      "score": 4.8,
+      "label": "Extreme Fear",
+      "detail": {
+        "hy_minus_ig": 2.68
+      }
+    },
+    {
       "name": "AAII bull-bear spread",
       "score": 60.0,
       "label": "Greed",
@@ -41,7 +49,5 @@
       }
     }
   ],
-  "errors": [
-    "Junk bond spread: 403 Client Error: Forbidden for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2"
-  ]
+  "errors": []
 }
