@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-22T21:25:33+00:00",
+  "updated": "2026-12-22T22:03:47+00:00",
   "composite": {
-    "score": 37.0,
+    "score": 36.9,
     "label": "Fear"
   },
   "indicators": [
     {
       "name": "VIX vs 50-day average",
-      "score": 92.5,
+      "score": 92.1,
       "label": "Extreme Greed",
       "detail": {
-        "vix": 17.34,
+        "vix": 17.35,
         "ma50": 21.42
       }
     },
