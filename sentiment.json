@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-24T16:36:47+00:00",
+  "updated": "2026-12-24T17:30:30+00:00",
   "composite": {
-    "score": 39.6,
+    "score": 39.9,
     "label": "Fear"
   },
   "indicators": [
@@ -10,7 +10,7 @@
       "score": 99.6,
       "label": "Extreme Greed",
       "detail": {
-        "vix": 14.98,
+        "vix": 14.97,
         "ma50": 21.37
       }
     },
@@ -19,9 +19,9 @@
       "score": 18.7,
       "label": "Extreme Fear",
       "detail": {
-        "spx": 7432.07,
-        "ma125": 7544.5,
-        "pct_above": -1.49
+        "spx": 7433.66,
+        "ma125": 7544.51,
+        "pct_above": -1.47
       }
     },
     {
@@ -34,10 +34,10 @@
     },
     {
       "name": "Junk bond spread",
-      "score": 6.7,
+      "score": 7.9,
       "label": "Extreme Fear",
       "detail": {
-        "hy_minus_ig": 2.61
+        "hy_minus_ig": 2.59
       }
     },
     {
