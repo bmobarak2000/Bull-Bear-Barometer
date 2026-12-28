@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T20:28:40+00:00",
+  "updated": "2026-12-28T21:09:00+00:00",
   "composite": {
     "score": 39.9,
     "label": "Fear"
@@ -19,9 +19,9 @@
       "score": 18.3,
       "label": "Extreme Fear",
       "detail": {
-        "spx": 7420.18,
-        "ma125": 7543.86,
-        "pct_above": -1.64
+        "spx": 7418.97,
+        "ma125": 7543.85,
+        "pct_above": -1.66
       }
     },
     {
