@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-29T20:33:03+00:00",
+  "updated": "2026-12-29T21:29:40+00:00",
   "composite": {
-    "score": 39.8,
+    "score": 39.7,
     "label": "Fear"
   },
   "indicators": [
@@ -16,12 +16,12 @@
     },
     {
       "name": "S&P 500 vs 125-day average",
-      "score": 18.3,
+      "score": 17.9,
       "label": "Extreme Fear",
       "detail": {
-        "spx": 7397.11,
-        "ma125": 7543.16,
-        "pct_above": -1.94
+        "spx": 7393.4,
+        "ma125": 7543.13,
+        "pct_above": -1.98
       }
     },
     {
