@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T14:39:22+00:00",
+  "updated": "2026-12-29T15:38:21+00:00",
   "composite": {
     "score": 39.7,
     "label": "Fear"
@@ -10,7 +10,7 @@
       "score": 98.4,
       "label": "Extreme Greed",
       "detail": {
-        "vix": 15.7,
+        "vix": 15.77,
         "ma50": 21.22
       }
     },
@@ -19,9 +19,9 @@
       "score": 18.3,
       "label": "Extreme Fear",
       "detail": {
-        "spx": 7415.81,
-        "ma125": 7543.31,
-        "pct_above": -1.69
+        "spx": 7405.21,
+        "ma125": 7543.22,
+        "pct_above": -1.83
       }
     },
     {
