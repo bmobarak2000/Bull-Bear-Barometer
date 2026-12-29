@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-29T18:37:01+00:00",
+  "updated": "2026-12-29T19:41:43+00:00",
   "composite": {
-    "score": 39.6,
+    "score": 39.7,
     "label": "Fear"
   },
   "indicators": [
     {
       "name": "VIX vs 50-day average",
-      "score": 98.0,
+      "score": 98.4,
       "label": "Extreme Greed",
       "detail": {
-        "vix": 15.82,
+        "vix": 15.79,
         "ma50": 21.22
       }
     },
@@ -19,9 +19,9 @@
       "score": 17.9,
       "label": "Extreme Fear",
       "detail": {
-        "spx": 7379.75,
-        "ma125": 7543.02,
-        "pct_above": -2.16
+        "spx": 7384.52,
+        "ma125": 7543.06,
+        "pct_above": -2.1
       }
     },
     {
